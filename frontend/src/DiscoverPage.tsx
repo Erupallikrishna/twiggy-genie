@@ -252,7 +252,7 @@ function BannerCarousel() {
 
 function PopularDishes({ city, addDish }: { city: string; addDish: (dish: Pick<Dish, 'id' | 'name'>) => void }) {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([])
-  const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+  const API = import.meta.env.VITE_API_URL ?? ''
 
   useEffect(() => {
     setSuggestions([])

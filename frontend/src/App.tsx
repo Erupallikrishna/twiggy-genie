@@ -26,7 +26,7 @@ type ChatMessage = { id?: string; role: 'user' | 'assistant'; text: string; reco
 type Order = { order_id: string; restaurant: { id: string; name: string; city: string }; items: { dish_id: string; name: string; quantity: number; unit_price: number }[]; subtotal: number; delivery_fee: number; tax: number; grand_total: number; address: string; status: string; status_history: { status: string; changed_at: string }[]; estimated_delivery: string | null; created_at: string }
 type Cart = { items: { dish_id: string; name: string; quantity: number; subtotal: number }[]; subtotal: number; delivery_fee: number; tax: number; grand_total: number }
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API = import.meta.env.VITE_API_URL ?? ''
 
 // (getRestaurantCategory removed — replaced by OrdersPage component)
 

@@ -1,0 +1,808 @@
+/* RestaurantPage.css */
+
+/* ── Root ───────────────────────────────────────────────────────────────────── */
+.rp-root {
+  animation: rp-enter 260ms cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes rp-enter {
+  from { opacity:0; transform:translateX(24px) }
+  to   { opacity:1; transform:translateX(0) }
+}
+
+/* ── Sticky top bar ─────────────────────────────────────────────────────────── */
+.rp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 10px;
+  background: rgb(247 246 243 / 95%);
+  backdrop-filter: blur(14px);
+  transition: box-shadow 200ms ease;
+  margin: 0 calc(clamp(20px,3.2vw,48px) * -1);
+  padding-left: clamp(20px,3.2vw,48px);
+  padding-right: clamp(20px,3.2vw,48px);
+}
+
+.rp-topbar-shadow {
+  box-shadow: 0 2px 16px rgba(36,33,36,0.09);
+}
+
+.rp-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #e4e0db;
+  border-radius: 50%;
+  background: #fff;
+  color: #3d3840;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.rp-back:hover {
+  background: #f5f1ed;
+  border-color: #d4cfc9;
+}
+
+.rp-topbar-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #242124;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.3px;
+}
+
+.rp-topbar-bag {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent,#e95b3d);
+  color: #fff;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.rp-topbar-bag:hover {
+  background: var(--accent-deep,#b83e28);
+  transform: translateY(-1px);
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────────── */
+.rp-hero {
+  position: relative;
+  width: calc(100% + clamp(20px,3.2vw,48px) * 2);
+  margin-left: calc(clamp(20px,3.2vw,48px) * -1);
+  height: clamp(200px, 28vw, 320px);
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+}
+
+.rp-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(10,8,10,0.72) 100%
+  );
+}
+
+.rp-hero-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(16px,3vw,32px);
+}
+
+.rp-hero-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.rp-hero-status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.rp-hero-status.open   { background: #1e5c38; color: #6fdb98; }
+.rp-hero-status.closed { background: rgba(255,255,255,0.15); color: #ffb0a4; }
+
+.rp-hero-cuisine {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.88);
+  backdrop-filter: blur(4px);
+}
+
+.rp-hero-name {
+  margin: 0 0 8px;
+  font: 800 clamp(22px,3.5vw,34px)/1.1 'Manrope',sans-serif;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.rp-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.80);
+  font-weight: 600;
+}
+
+.rp-sep { color: rgba(255,255,255,0.35); }
+
+/* ── Filter bar ─────────────────────────────────────────────────────────────── */
+.rp-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0 6px;
+  flex-wrap: wrap;
+}
+
+.rp-filter-btn {
+  border: 1.5px solid #e4e0db;
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a4548;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.rp-filter-btn:hover {
+  border-color: var(--accent,#e95b3d);
+  color: var(--accent,#e95b3d);
+}
+
+.rp-filter-btn.active {
+  background: var(--accent,#e95b3d);
+  border-color: var(--accent,#e95b3d);
+  color: #fff;
+}
+
+.rp-filter-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9a9196;
+  font-weight: 600;
+}
+
+/* ── Closed notice ──────────────────────────────────────────────────────────── */
+.rp-closed-notice {
+  margin: 8px 0;
+  padding: 12px 16px;
+  background: #fff4f2;
+  border: 1px solid #fad4cc;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #9e3a2b;
+  font-weight: 600;
+}
+
+/* ── Menu ───────────────────────────────────────────────────────────────────── */
+.rp-menu {
+  padding-top: 8px;
+  padding-bottom: 60px;
+}
+
+.rp-group {
+  margin-bottom: 10px;
+}
+
+.rp-group-label {
+  font: 800 16px/1 'Manrope',sans-serif;
+  letter-spacing: -0.3px;
+  color: #242124;
+  margin: 0 0 2px;
+  padding: 18px 0 10px;
+  border-top: 1px solid #f0eeeb;
+}
+
+.rp-group:first-child .rp-group-label {
+  border-top: none;
+  padding-top: 10px;
+}
+
+.rp-dish-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Dish card ──────────────────────────────────────────────────────────────── */
+.rp-dish-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f3f0;
+  cursor: pointer;
+  transition: background 140ms ease;
+  border-radius: 4px;
+}
+
+.rp-dish-card:last-child {
+  border-bottom: none;
+}
+
+.rp-dish-card:hover {
+  background: #faf8f6;
+}
+
+.rp-dish-unavailable {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rp-dish-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rp-veg-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+.rp-veg-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rp-veg-icon.veg    { color: #4e9c62; }
+.rp-veg-icon.nonveg { color: #b64b3a; }
+
+.rp-dish-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #242124;
+  letter-spacing: -0.1px;
+  line-height: 1.3;
+}
+
+.rp-dish-price {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #242124;
+}
+
+.rp-dish-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #9a9196;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rp-dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rp-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 20px;
+  background: #f5f3f0;
+  color: #6e6870;
+}
+
+.rp-tag-jain    { background: #edf6ef; color: #287348; }
+.rp-tag-unavail { background: #faeae7; color: #a53c32; }
+
+/* ── Dish right (image + add button) ───────────────────────────────────────── */
+.rp-dish-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rp-dish-img-wrap {
+  width: 100px;
+  height: 100px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f0ede8;
+  flex-shrink: 0;
+}
+
+.rp-dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.22,1,0.36,1);
+}
+
+.rp-dish-card:hover .rp-dish-img {
+  transform: scale(1.05);
+}
+
+.rp-add-btn {
+  min-width: 80px;
+  border: 1.5px solid var(--accent,#e95b3d);
+  background: #fff;
+  color: var(--accent,#e95b3d);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  text-align: center;
+}
+
+.rp-add-btn:hover:not(:disabled) {
+  background: var(--accent,#e95b3d);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.rp-add-btn.rp-add-btn-active {
+  background: var(--accent,#e95b3d);
+  color: #fff;
+}
+
+.rp-add-btn:disabled {
+  border-color: #ddd;
+  color: #bbb;
+  cursor: not-allowed;
+}
+
+/* ── Shimmer skeleton ───────────────────────────────────────────────────────── */
+.rp-shimmer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+}
+
+.rp-shimmer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f3f0;
+}
+
+.rp-shimmer-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rp-shimmer-line {
+  border-radius: 6px;
+  background: linear-gradient(90deg,#f0ede8 25%,#e8e4df 50%,#f0ede8 75%);
+  background-size: 200% 100%;
+  animation: rp-shimmer 1.2s infinite linear;
+}
+
+.rp-shimmer-title  { height: 14px; width: 55%; }
+.rp-shimmer-sub    { height: 11px; width: 75%; }
+.rp-shimmer-price  { height: 11px; width: 30%; }
+
+.rp-shimmer-img-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg,#f0ede8 25%,#e8e4df 50%,#f0ede8 75%);
+  background-size: 200% 100%;
+  animation: rp-shimmer 1.2s infinite linear;
+}
+
+@keyframes rp-shimmer {
+  from { background-position: 200% 0 }
+  to   { background-position: -200% 0 }
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────────── */
+.rp-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #9a9196;
+}
+.rp-empty span { font-size: 36px; display: block; margin-bottom: 12px; }
+.rp-empty p    { font-size: 15px; color: #4a4548; margin: 0; }
+
+/* ── Dish detail modal ──────────────────────────────────────────────────────── */
+.rp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(10,8,10,0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: rp-modal-bg 180ms ease both;
+}
+
+@keyframes rp-modal-bg {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+.rp-modal {
+  width: min(540px, 100vw);
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  overflow: hidden;
+  animation: rp-modal-up 240ms cubic-bezier(0.22,1,0.36,1) both;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+@keyframes rp-modal-up {
+  from { transform: translateY(100%) }
+  to   { transform: translateY(0) }
+}
+
+.rp-modal-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f0ede8;
+}
+
+.rp-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rp-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(10,8,10,0.45);
+  color: #fff;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 160ms ease;
+}
+
+.rp-modal-close:hover { background: rgba(10,8,10,0.65); }
+
+.rp-modal-veg-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.92);
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.rp-modal-veg-badge span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.rp-modal-veg-badge.veg    { color: #287348; }
+.rp-modal-veg-badge.veg span    { background: #4e9c62; }
+.rp-modal-veg-badge.nonveg { color: #9e3a2b; }
+.rp-modal-veg-badge.nonveg span { background: #b64b3a; }
+
+.rp-modal-body {
+  padding: 20px 20px 28px;
+}
+
+.rp-modal-name {
+  margin: 0 0 8px;
+  font: 800 20px/1.2 'Manrope',sans-serif;
+  letter-spacing: -0.5px;
+  color: #242124;
+}
+
+.rp-modal-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6e6870;
+  line-height: 1.6;
+}
+
+.rp-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.rp-modal-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f5f3f0;
+  color: #4a4548;
+  border: 1px solid #ede9e4;
+}
+
+.rp-tag-jain    { background: #edf6ef; color: #287348; border-color: #bde3ca; }
+.rp-tag-allergen { background: #fff4f2; color: #9e3a2b; border-color: #fad4cc; }
+
+.rp-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #f0eeeb;
+}
+
+.rp-modal-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #242124;
+  font-family: 'Manrope', sans-serif;
+}
+
+.rp-modal-in-cart {
+  font-size: 12px;
+  color: var(--accent,#e95b3d);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.rp-modal-add-btn {
+  border: none;
+  background: var(--accent,#e95b3d);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.rp-modal-add-btn:hover:not(:disabled) {
+  background: var(--accent-deep,#b83e28);
+  transform: translateY(-1px);
+}
+
+.rp-modal-add-btn:disabled {
+  background: #ddd;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .rp-hero { height: clamp(180px,30vw,240px); }
+  .rp-dish-img-wrap { width: 85px; height: 85px; }
+}
+
+@media (max-width: 560px) {
+  .rp-hero {
+    height: 200px;
+    border-radius: 0 0 18px 18px;
+  }
+  .rp-topbar { padding-left: 14px; padding-right: 14px; }
+  .rp-dish-card { gap: 12px; }
+  .rp-dish-img-wrap { width: 76px; height: 76px; border-radius: 10px; }
+  .rp-modal { border-radius: 20px 20px 0 0; }
+  .rp-modal-img-wrap { height: 180px; }
+}
+
+/* ── Favourite button ────────────────────────────────────────────────────────── */
+.rp-fav-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: background 0.18s, transform 0.18s, border-color 0.18s;
+  backdrop-filter: blur(4px);
+}
+
+.rp-fav-btn:hover {
+  background: rgba(201, 71, 45, 0.7);
+  border-color: rgba(255,255,255,0.7);
+  transform: scale(1.08);
+}
+
+.rp-fav-btn--active {
+  background: #c9472d;
+  border-color: #fff;
+  color: #fff;
+}
+
+.rp-fav-btn--active:hover {
+  background: rgba(201, 71, 45, 0.8);
+}
+
+/* -- Unslop fixes ------------------------------------------------------------ */
+
+/* Veg / Non-veg filter dots � Indian food label standard */
+.rp-filter-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.rp-filter-dot--veg    { background: #287348; }
+.rp-filter-dot--nonveg { background: #a53c32; }
+
+.rp-filter-btn {
+  display: flex;
+  align-items: center;
+}
+
+/* Spicy tag � accent tint, no inline style */
+.rp-tag-spicy {
+  background: #fff2ed;
+  color: #c94026;
+  border: 1px solid #f0c4b8;
+}
+
+/* Hero star rating � inline SVG */
+.rp-hero-meta span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fav button � SVG heart */
+.rp-fav-btn { font-size: unset; display: grid; place-items: center; }
+.rp-fav-btn svg { display: block; }
+.rp-fav-btn--active svg { color: #fff; fill: #fff; }
+
+/* Empty state � icon instead of emoji */
+.rp-empty span { display: none; }
+.rp-empty svg { margin: 0 auto 10px; display: block; }
+
+/* Modal close button � stays as text � */
+.rp-modal-close { font-size: 18px; }
+
+/* DiscoverPage star rating */
+.dp-rc-rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================================
+   RestaurantPage — full responsive
+   ===================================================================== */
+
+/* 1024 */
+@media (max-width: 1024px) {
+  .rp-hero { height: clamp(200px, 28vw, 280px); }
+}
+
+/* 768 */
+@media (max-width: 768px) {
+  .rp-hero { height: clamp(180px, 32vw, 240px); border-radius: 0 0 16px 16px; }
+  .rp-hero-name { font-size: clamp(20px, 4.5vw, 28px); }
+  .rp-dish-card { gap: 12px; }
+  .rp-dish-img-wrap { width: 84px; height: 84px; }
+  .rp-filter-bar { padding: 12px 0 10px; gap: 6px; }
+  .rp-modal { width: min(540px, 100vw); border-radius: 20px 20px 0 0; }
+  .rp-modal-img-wrap { height: 200px; }
+}
+
+/* 480 */
+@media (max-width: 480px) {
+  .rp-topbar { padding-left: 14px; padding-right: 14px; }
+  .rp-back { width: 32px; height: 32px; }
+  .rp-topbar-name { font-size: 14px; }
+  .rp-hero { height: 180px; border-radius: 0; }
+  .rp-hero-name { font-size: 18px; }
+  .rp-hero-meta { font-size: 12px; gap: 6px; }
+  .rp-filter-bar { padding: 10px 0 8px; gap: 5px; overflow-x: auto; flex-wrap: nowrap; }
+  .rp-filter-btn { flex-shrink: 0; padding: 6px 12px; font-size: 12px; }
+  .rp-dish-card { gap: 10px; padding: 12px 0; }
+  .rp-dish-img-wrap { width: 72px; height: 72px; border-radius: 10px; }
+  .rp-dish-name { font-size: 13px; }
+  .rp-dish-desc { font-size: 11.5px; -webkit-line-clamp: 1; }
+  .rp-dish-price { font-size: 13px; }
+  .rp-add-btn { font-size: 12px; padding: 7px 10px; }
+  .rp-modal { border-radius: 24px 24px 0 0; }
+  .rp-modal-img-wrap { height: 170px; }
+  .rp-modal-name { font-size: 17px; }
+  .rp-modal-body { padding: 16px 16px 24px; }
+  .rp-modal-add-btn { padding: 10px 20px; font-size: 13px; }
+  .rp-group-label { font-size: 14px; }
+}
+
+/* 375 */
+@media (max-width: 375px) {
+  .rp-dish-img-wrap { width: 64px; height: 64px; }
+  .rp-filter-btn { padding: 5px 10px; font-size: 11.5px; }
+  .rp-modal-img-wrap { height: 150px; }
+}

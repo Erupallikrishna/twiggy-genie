@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Background circle -->
+  <circle cx="24" cy="24" r="24" fill="#242124"/>
+  <!-- Orange/terracotta accent circle (top-right) -->
+  <circle cx="34" cy="14" r="8" fill="#e95b3d" opacity="0.92"/>
+  <!-- Letter G -->
+  <text
+    x="24" y="31"
+    font-family="'Manrope','Helvetica Neue',Arial,sans-serif"
+    font-size="22"
+    font-weight="800"
+    fill="#ffffff"
+    text-anchor="middle"
+    letter-spacing="-1"
+  >G</text>
+</svg>

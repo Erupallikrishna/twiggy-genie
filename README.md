@@ -4,6 +4,17 @@ A complete AI-powered food delivery platform built for the Twiggy Genie challeng
 
 A user can say *"order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"* in Genie's own chat or any MCP-capable AI client (Claude Desktop, Cursor, MCP Inspector) and the system will find the right dish, enforce every constraint in backend code, and confirm before placing the order.
 
+## Live demo
+
+| | |
+|---|---|
+| **App** | https://twiggy-genie.onrender.com |
+| **API docs** | https://twiggy-genie.onrender.com/docs |
+| **MCP endpoint** | https://twiggy-genie.onrender.com/mcp |
+| **Eval token** | `POST https://twiggy-genie.onrender.com/api/eval/token` |
+
+> Replace `twiggy-genie.onrender.com` with your actual Render URL once deployed.
+
 ---
 
 ## Table of contents

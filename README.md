@@ -8,12 +8,10 @@ A user can say *"order something spicy under ₹300 that arrives in 30 minutes, 
 
 | | |
 |---|---|
-| **App** | https://twiggy-genie.onrender.com |
-| **API docs** | https://twiggy-genie.onrender.com/docs |
-| **MCP endpoint** | https://twiggy-genie.onrender.com/mcp |
-| **Eval token** | `POST https://twiggy-genie.onrender.com/api/eval/token` |
-
-> Replace `twiggy-genie.onrender.com` with your actual Render URL once deployed.
+| **App** | https://twiggy-genie-m5yz.onrender.com |
+| **API docs** | https://twiggy-genie-m5yz.onrender.com/docs |
+| **MCP endpoint** | https://twiggy-genie-m5yz.onrender.com/mcp |
+| **Eval token** | `POST https://twiggy-genie-m5yz.onrender.com/api/eval/token` |
 
 ---
 

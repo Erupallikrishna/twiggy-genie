@@ -8,7 +8,13 @@ import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./twiggy.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+# Fall back to SQLite if the env var is missing or empty
+if not DATABASE_URL:
+    DATABASE_URL = "sqlite:///./twiggy.db"
+
+# Render/Heroku Postgres uses postgres:// — SQLAlchemy requires postgresql://
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
